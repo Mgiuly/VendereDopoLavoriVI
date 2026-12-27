@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0D1F31">
+<script>try{if(window.self!==window.top)document.documentElement.classList.add("embedded")}catch(e){document.documentElement.classList.add("embedded")}</script>
+<title>Vendere ora o dopo i lavori? — Vicenza | Giuliato&amp;Battistin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/*STILE_COMUNE*/
+/*STILE*/
+</style>
+</head>
+<body>
+<main class="container">
+<header class="page-head">
+  <p class="brand">Giuliato&amp;Battistin · Utility</p>
+  <h1>Vendere ora o dopo i lavori?</h1>
+  <p class="subtitle">Per una casa di Vicenza da ristrutturare o datata: quanto vale oggi, quanto varrebbe dopo i lavori, quanto costano i lavori al netto della detrazione e che cosa resta.</p>
+</header>
+
+<p class="note"><strong>Stime su forchette, non una valutazione dell’immobile.</strong> I valori vengono dalle quotazioni OMI dell’Agenzia delle Entrate e i costi dal Prezzario della Regione del Veneto. Per i lavori veri serve il computo di un tecnico. I tempi del cantiere e della vendita non sono conteggiati. La pagina non dice che cosa convenga: mostra i numeri e le ipotesi.</p>
+
+<form id="f" novalidate>
+  <fieldset>
+    <legend>La casa</legend>
+    <div class="field">
+      <label for="zona">Zona di Vicenza</label>
+      <select id="zona" name="zona"></select>
+      <span class="hint" id="h-zona"></span>
+    </div>
+    <div class="field">
+      <label for="m2">Metri quadri commerciali</label>
+      <input type="number" id="m2" name="m2" autocomplete="off" min="10" max="2000" step="1" inputmode="decimal" placeholder="Es. 100…">
+      <span class="hint">Le quotazioni OMI sono riferite alla superficie lorda: qui la si considera pari a quella commerciale.</span>
+    </div>
+    <div class="field">
+      <span class="choices-label" id="l-stato">Com’è oggi</span>
+      <div class="choices" role="radiogroup" aria-labelledby="l-stato">
+        <label class="choice"><input type="radio" name="stato" value="da ristrutturare"> Da ristrutturare</label>
+        <label class="choice"><input type="radio" name="stato" value="da aggiornare" checked> Da aggiornare</label>
+        <label class="choice"><input type="radio" name="stato" value="in ordine"> In ordine</label>
+      </div>
+      <span class="hint" id="h-stato"></span>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Il fisco</legend>
+    <div class="field">
+      <span class="choices-label" id="l-princ">È la casa in cui vivi?</span>
+      <div class="seg" role="radiogroup" aria-labelledby="l-princ">
+        <label class="choice"><input type="radio" name="princ" value="si" checked> Sì</label>
+        <label class="choice"><input type="radio" name="princ" value="no"> No</label>
+      </div>
+      <span class="hint">Decide l’aliquota della detrazione, più alta per l’abitazione principale. Vale anche per la plusvalenza: qui «sì» vuol dire che la casa è stata la tua abitazione principale per la maggior parte del tempo da quando l’hai comprata. È un’approssimazione: la regola esatta guarda anche ai familiari e alla durata.</span>
+    </div>
+    <div class="field">
+      <span class="choices-label" id="l-anno">Quando paghi i lavori</span>
+      <div class="seg" role="radiogroup" aria-labelledby="l-anno">
+        <label class="choice"><input type="radio" name="anno" value="2026"> Nel 2026</label>
+        <label class="choice"><input type="radio" name="anno" value="2027" checked> Nel 2027</label>
+      </div>
+      <span class="hint" id="h-anno"></span>
+    </div>
+    <div class="field">
+      <span class="choices-label" id="l-entro5">Hai comprato questa casa da meno di 5 anni?</span>
+      <div class="seg" role="radiogroup" aria-labelledby="l-entro5">
+        <label class="choice"><input type="radio" name="entro5" value="si"> Sì</label>
+        <label class="choice"><input type="radio" name="entro5" value="no" checked> No</label>
+      </div>
+      <span class="hint">Se vendi entro 5 anni dall’acquisto può esserci un’imposta sulla plusvalenza. Le case ereditate ne sono escluse: in quel caso rispondi «no».</span>
+    </div>
+    <div id="w-entro5" hidden>
+      <div class="field">
+        <label for="acquisto">Prezzo d’acquisto</label>
+        <input type="number" id="acquisto" name="acquisto" autocomplete="off" min="1" step="1" inputmode="decimal" placeholder="Es. 150000…">
+        <span class="hint">Facoltativo. Senza il prezzo la plusvalenza non viene conteggiata.</span>
+      </div>
+      <div class="field">
+        <label for="costiacq">Costi d’acquisto</label>
+        <input type="number" id="costiacq" name="costiacq" autocomplete="off" min="0" step="1" inputmode="decimal" placeholder="Es. 6000…">
+        <span class="hint">Facoltativo: notaio, imposte d’acquisto e altre spese documentate dell’acquisto.</span>
+      </div>
+      <div class="field">
+        <span class="choices-label" id="l-pc">Hai comprato con le agevolazioni prima casa?</span>
+        <div class="seg" role="radiogroup" aria-labelledby="l-pc">
+          <label class="choice"><input type="radio" name="pc" value="si"> Sì</label>
+          <label class="choice"><input type="radio" name="pc" value="no" checked> No</label>
+          <label class="choice"><input type="radio" name="pc" value="nonso"> Non so</label>
+        </div>
+      </div>
+      <div class="field">
+        <span class="choices-label" id="l-sb">Sulla casa ci sono lavori Superbonus?</span>
+        <div class="seg" role="radiogroup" aria-labelledby="l-sb">
+          <label class="choice"><input type="radio" name="sb" value="si"> Sì</label>
+          <label class="choice"><input type="radio" name="sb" value="no" checked> No</label>
+        </div>
+        <span class="hint">Lavori con cessione del credito o sconto in fattura, finiti da meno di 10 anni.</span>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="wide">
+    <legend>Lavori previsti</legend>
+    <div class="choices grid-lavori" role="group" aria-label="Lavori previsti" id="lavori"></div>
+    <div id="w-facciata" hidden>
+      <div class="field">
+        <label for="facciata">Metri quadri di facciata</label>
+        <input type="number" id="facciata" name="facciata" autocomplete="off" min="1" step="1" inputmode="decimal">
+        <span class="hint" id="h-facciata"></span>
+      </div>
+      <p class="warn" id="w-cond"></p>
+    </div>
+  </fieldset>
+
+  <p class="form-error" id="err" role="alert" hidden></p>
+  <button type="submit" class="btn btn-primary" id="btn-calc">Calcola</button>
+</form>
+
+<section class="results" id="res" tabindex="-1" hidden aria-live="polite"></section>
+</main>
+
+<script>
+/*DATI*/
+/*CALCOLO*/
+/*UI*/
+</script>
+</body>
+</html>

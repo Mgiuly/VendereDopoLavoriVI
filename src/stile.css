@@ -1,0 +1,57 @@
+/* Regole specifiche della scheda «Vendere ora o dopo i lavori?» — in coda allo stile comune (src/stile-comune.css, copiato da 02). */
+.choices.grid-lavori{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));column-gap:var(--space-3)}
+#w-facciata{margin-top:var(--space-2)}
+.seg{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.seg .choice{flex:1 1 140px;padding:6px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-field)}
+.seg .choice:has(input:checked){border-color:var(--mint);background:rgba(50,210,150,.08)}
+.badge-omi{display:inline-block;margin:0 0 var(--space-3);padding:4px 12px;border:1px solid var(--teal);border-radius:var(--radius-pill);font-family:var(--font-display);font-size:12.5px;font-weight:700;color:var(--teal);letter-spacing:.02em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--space-2);margin:0 0 var(--space-3)}
+.card{padding:var(--space-2);background:var(--sheet-soft);border-radius:var(--radius-field);min-width:0}
+.card .v{display:block;margin-top:4px;font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--sheet-text);font-variant-numeric:tabular-nums;line-height:1.3}
+.card small{display:block;margin-top:4px;font-size:12.5px;line-height:1.45}
+.esiti{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--space-2);margin:0 0 var(--space-3)}
+.esito{padding:var(--space-3);border:1px solid var(--sheet-line);border-radius:var(--radius-field);min-width:0}
+.esito .big{font-size:clamp(20px,3.6vw,28px)}
+.esito .big>span{white-space:nowrap}
+.esito p{margin:0;font-size:13.5px}
+.neg{color:#B42318}
+.esito .big .sep{color:var(--sheet-muted);font-weight:600}
+details.dett{margin:0 0 var(--space-2);border:1px solid var(--sheet-line);border-radius:var(--radius-field);padding:0 var(--space-2)}
+details.dett summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);font-weight:600;color:var(--sheet-text);font-size:14px}
+details.dett summary span{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+details.dett .tbl-wrap{margin-bottom:var(--space-2)}
+details.dett td:nth-child(2){font-size:12px;color:var(--sheet-muted);white-space:nowrap}
+.avv{margin:var(--space-2) 0 0;padding:var(--space-2);background:#FFF7ED;border-left:3px solid var(--amber);border-radius:0 var(--radius-field) var(--radius-field) 0;font-size:13.5px;color:#7C2D12}
+.actions{margin-top:var(--space-4);display:flex;justify-content:center}
+.btn-secondary{background:transparent;border-color:var(--teal);color:var(--teal)}
+.btn-secondary:hover{background:#ECFDF5}
+.print-only{display:none}
+.riga-stampa{font-size:9pt;color:#56677A;border-top:1px solid #DCE1E6;padding-top:8px;margin-top:16px}
+@media print{
+  @page{margin:14mm}
+  html{color-scheme:light;background:#fff}
+  body{background:#fff;color:#1B2733;padding:0;font-size:9.5pt;line-height:1.45}
+  .page-head .brand,.page-head h1{display:block!important}
+  .page-head h1{color:#1B2733;font-size:20pt}.page-head .brand,.page-head .subtitle{color:#56677A}
+  .note{background:#fff;border-color:#DCE1E6;color:#1B2733}.note strong{color:#1B2733}
+  form,.actions,.no-print{display:none!important}
+  .results{box-shadow:none;padding:0;margin-top:16px;animation:none}
+  .print-only{display:block}
+  details.dett{display:block}details.dett>*{display:block}
+  .results h2{padding-top:16px;break-after:avoid}
+  .esito,.card,table,.avv{break-inside:avoid}
+  .list li{break-inside:avoid}
+  table{font-size:8.5pt}th,td{padding:4px 6px}
+  .badge-omi{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.results a{color:var(--teal);text-underline-offset:3px}
+
+/* S4 — controlli animazioni (review-animations) e accessibilità (web-design-guidelines) */
+html{touch-action:manipulation}
+.results.reveal{animation-duration:.3s}
+.btn{transition:background-color .2s ease,transform .16s var(--ease-out)}
+.btn:hover{transform:none}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-1px)}}
+.btn:active{transform:scale(.97)}
+@keyframes reveal-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.results.reveal{animation:reveal-fade .2s ease}.btn:active{transform:none}}
