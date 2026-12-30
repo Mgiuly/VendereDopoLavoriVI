@@ -55,3 +55,11 @@ html{touch-action:manipulation}
 .btn:active{transform:scale(.97)}
 @keyframes reveal-fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.results.reveal{animation:reveal-fade .2s ease}.btn:active{transform:none}}
+
+/* Motion kit (30/12/2026) */
+:root { --ease-premium: cubic-bezier(0.22, 1, 0.36, 1); --ease-soft: cubic-bezier(0.33, 1, 0.68, 1); }
+.btn{transition:background-color .2s var(--ease-premium),transform .16s var(--ease-premium)}
+.choice{transition:all .35s var(--ease-premium)}
+.results.reveal{animation-timing-function:var(--ease-premium)}
+.azioni-contatto{flex-wrap:wrap;gap:12px}
+@media (prefers-reduced-motion:reduce){.btn,.choice{transition:none}}

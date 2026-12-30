@@ -392,8 +392,7 @@ export const DETRAZIONE = {
   rate: 10,
   aliquote: {
     2026: { principale: 0.50, altro: 0.36, fonte: 'art. 16 c. 1 D.L. 63/2013 come modificato da L. 199/2025 art. 1 c. 22' },
-    2027: { principale: 0.36, altro: 0.30, fonte: 'art. 16 c. 1 D.L. 63/2013 vigente al 27/12/2026',
-      nota: 'Salvo la proroga in approvazione, oggi non ancora legge.' },
+    2027: { principale: 0.50, altro: 0.36, fonte: 'art. 360-quater TUIR (D.Lgs. 117/2026) introdotto dalla legge di bilancio 2027, art. 1 c. 19' },
   },
 };
 

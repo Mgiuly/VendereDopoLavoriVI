@@ -357,9 +357,9 @@ Se vendi: (prezzo dopo − imposta dopo − costo lavori) − (prezzo oggi − i
 
 ### 3. Detrazione (solo scenario «resti proprietario»)
 
-- Aliquota 2027, altro immobile: 30% (Salvo la proroga in approvazione, oggi non ancora legge.)
-- Su costo minimo 41.818,59: base 41.818,59 × 0,3 = **12.545,58** (10 rate da 1.254,56)
-- Su costo massimo 55.102,34: base 55.102,34 × 0,3 = **16.530,70** (10 rate da 1.653,07)
+- Aliquota 2027, altro immobile: 36%
+- Su costo minimo 41.818,59: base 41.818,59 × 0,36 = **15.054,69** (10 rate da 1.505,47)
+- Su costo massimo 55.102,34: base 55.102,34 × 0,36 = **19.836,84** (10 rate da 1.983,68)
 
 ### 4. Plusvalenza
 
@@ -369,9 +369,9 @@ Se vendi: (prezzo dopo − imposta dopo − costo lavori) − (prezzo oggi − i
 
 | Se resti proprietario | Calcolo | Esito |
 |---|---|---|
-| Costo netto | min 41.818,59 − 12.545,58 = 29.273,01; max 55.102,34 − 16.530,70 = 38.571,64 | |
-| Guadagno minimo | 20.800,00 − 38.571,64 | **-17.771,64** |
-| Guadagno massimo | 28.600,00 − 29.273,01 | **-673,01** |
+| Costo netto | min 41.818,59 − 15.054,69 = 26.763,90; max 55.102,34 − 19.836,84 = 35.265,50 | |
+| Guadagno minimo | 20.800,00 − 35.265,50 | **-14.465,50** |
+| Guadagno massimo | 28.600,00 − 26.763,90 | **1.836,10** |
 
 Se vendi: (prezzo dopo − imposta dopo − costo lavori) − (prezzo oggi − imposta oggi), sulle quattro combinazioni.
 

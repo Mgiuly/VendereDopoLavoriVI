@@ -32,8 +32,8 @@ test('quantità Muse: bagni e finestre', () => {
 test('detrazione: tetto 96.000 e aliquote per anno', () => {
   assert.equal(detrazione(130000, 2026, true, D).totale, 48000);
   assert.equal(detrazione(130000, 2026, false, D).totale, 34560);
-  assert.equal(detrazione(50000, 2027, true, D).totale, 18000);
-  assert.equal(detrazione(50000, 2027, false, D).totale, 15000);
+  assert.equal(detrazione(50000, 2027, true, D).totale, 25000);
+  assert.equal(detrazione(50000, 2027, false, D).totale, 18000);
   assert.throws(() => detrazione(1000, 2028, true, D));
 });
 
@@ -46,7 +46,7 @@ const ATTESI = {
   a: { oggi: [130000, 155000], dopo: [143500, 180500], costo: [20096.78, 26143.17], prop: [428.42, 15451.61], vend: [-12643.17, 5403.22] },
   b: { oggi: [59200, 71200], dopo: [216000, 296000], costo: [53480.75, 73072.07], prop: [120263.97, 198059.63], vend: [83727.93, 171319.25] },
   'b-bis': { oggi: [140600, 169100], dopo: [513000, 703000], costo: [112819.36, 156654.06], prop: [263745.94, 469080.64], vend: [215745.94, 421080.64] },
-  c: { oggi: [84000, 112000], dopo: [112600, 132800], costo: [41818.59, 55102.34], prop: [-17771.64, -673.01], vend: [-34302.34, -13218.59] },
+  c: { oggi: [84000, 112000], dopo: [112600, 132800], costo: [41818.59, 55102.34], prop: [-14465.5, 1836.1], vend: [-34302.34, -13218.59] }, // c: aliquote 2027 50/36 (30/12/2026)
   d: { oggi: [130000, 155000], dopo: [136750, 167750], costo: [10056.05, 14036.39], prop: [-268.19, 7721.98], vend: [-7286.39, 2693.95] },
   e: { prop: [-3231.63, 12638.06], vend: [-12643.17, 5403.22], impOggi: [0, 0], impDopo: [0, 0] },
   'e-bis': { vend: [-11603.17, 3998.38], impOggi: [1040, 7540], impDopo: [0, 8944.84] },
@@ -144,7 +144,8 @@ test('caso b-bis: 190 m², spesa sopra il tetto a entrambi gli estremi, detrazio
   assert.ok(r.costo.totale[0] > 96000);
   assert.deepEqual([r.scenari.proprietario.detrazione.suCostoMin, r.scenari.proprietario.detrazione.suCostoMax], [48000, 48000]);
 });
-test('caso c: guadagno negativo in entrambi gli scenari, su tutta la forchetta', () => {
+// Dal 30/12/2026 (aliquote 2027 al 36%): «resti proprietario» va da −14.466 € a +1.836 €, non più negativo ovunque.
+test('caso c: scenario vendi dopo i lavori negativo su tutta la forchetta', () => {
   const r = calcola(CASI.c.input, D);
-  for (const s of ['proprietario', 'vendita']) for (const k of ['min', 'max']) assert.ok(r.scenari[s].guadagno[k] < 0, `${s} ${k}`);
+  for (const k of ['min', 'max']) assert.ok(r.scenari.vendita.guadagno[k] < 0, `vendita ${k}`);
 });

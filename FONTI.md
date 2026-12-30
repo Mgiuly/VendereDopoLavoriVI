@@ -222,7 +222,8 @@ Finché non ci sono, il motore non può produrre la forchetta «costo lavori».
 
 Oggi è il 27/12/2026: chi usa la pagina farà quasi sempre i lavori nel 2027.
 - **Legge vigente oggi** per le spese 2027: 36% abitazione principale, **30%** altri immobili, tetto 96.000 €.
-- **Legge di bilancio 2027 (A.C. 3174-bis-A):** proroga al 2027 del 50% / 36%, tetto 96.000 €, 10 quote, con la norma ricollocata nel nuovo TUIR (art. 360-quater D.Lgs. 117/2026). **Approvata dalla Camera il 22/12/2026, in attesa del Senato: non è ancora legge.**
+- **Legge di bilancio 2027 (A.C. 3174-bis-A):** proroga al 2027 del 50% / 36%, tetto 96.000 €, 10 quote, con la norma ricollocata nel nuovo TUIR (art. 360-quater D.Lgs. 117/2026). Approvata dalla Camera il 22/12/2026 e in via definitiva dal Senato il 29/12/2026 (art. 1, c. 19 del testo approvato).
+- **Aggiornamento 30/12/2026:** la pagina usa per il 2027 le aliquote della legge di bilancio 2027: 50% abitazione principale, 36% altri casi, tetto 96.000 €, 10 rate. Fonti: MEF, «Principali misure della manovra 2027» (`https://www.mef.gov.it/focus/Principali-misure-della-manovra-2027/`); dossier Camera A.C. 3174-bis-A/R (`https://documenti.camera.it/leg19/dossier/Pdf/ID0016fvol1.pdf`). Alla data dell'aggiornamento la legge è approvata ma non ancora pubblicata in Gazzetta Ufficiale: da annotare qui il numero di GU appena disponibile.
   Dossier Camera: `https://documenti.camera.it/leg19/dossier/Pdf/VQ3174_1.pdf`; MEF: `https://www.mef.gov.it/focus/Principali-misure-della-manovra-2027/`.
 - Proposta: la pagina usa le aliquote dell'**anno dei lavori**, con un campo dati per anno (2026: 50/36 [V]; 2027: da aggiornare alla pubblicazione in GU). Fino alla pubblicazione non si pubblica (S4) con aliquote 2027 non vigenti.
 
@@ -267,7 +268,7 @@ Le decisioni sostituiscono le proposte delle sezioni 1–4 dove sono in conflitt
 2. **Quantità [P-MUSE]:** un bagno fino a 90 m² e due oltre; una cucina a corpo; impianto elettrico al m²; una finestra ogni 12 m², arrotondata per eccesso; pavimenti sull'85% della superficie; pareti da tinteggiare pari a 2,6 × la superficie; impianto termico a corpo.
 3. **Prezzario 2026** (DGR 486/2026, in vigore dall'1/7/2026), file `fonti/prezzario/elenco-2026.ods`. Indice estratto in `fonti/prezzario/idx-2026.json`; un test confronta ogni prezzo di `src/dati.js` con l'indice.
 4. **IVA 10%** sul subtotale dei lavori. La detrazione si calcola sulla spesa IVA compresa.
-5. **Anno dei pagamenti:** 2026 → 50% abitazione principale, 36% altri casi; 2027 → 36% / 30%, con la nota «salvo la proroga in approvazione, oggi non ancora legge».
+5. **Anno dei pagamenti:** 2026 → 50% abitazione principale, 36% altri casi; 2027 → 50% / 36% (legge di bilancio 2027, aggiornamento del 30/12/2026, §3.2).
 6. **Due scenari:** «se resti proprietario», con detrazione piena in 10 rate; «se vendi dopo i lavori», con detrazione del venditore pari a zero e la nota sulle rate che passano all'acquirente.
 7. **Nomi d'uso** delle zone come al §1.3.
 8. **Cappotto** nell'elenco, con l'avvertenza sul condominio.

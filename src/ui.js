@@ -150,7 +150,7 @@
     h.push('<h2>Da dove vengono i numeri</h2><div class="cards">');
     h.push('<div class="card"><p class="kicker">Valore oggi</p><span class="v">' + eur(r.prezzi.oggi[0]) + ' – ' + eur(r.prezzi.oggi[1]) + '</span><small>OMI «' + o.statoOmi + '»: ' + eur(o.min) + ' – ' + eur(o.max) + ' al m²' +
       (o.derivata ? '. Stima derivata: l’OMI non pubblica lo stato «scadente» in questa zona; «normale» × ' + r4(D.SCADENTE_DERIVATO.rapportoMin) + ' (minimo) e × ' + r4(D.SCADENTE_DERIVATO.rapportoMax) + ' (massimo)' : '') + '</small></div>');
-    h.push('<div class="card"><p class="kicker">Valore dopo i lavori</p><span class="v">' + eur(r.prezzi.dopo[0]) + ' – ' + eur(r.prezzi.dopo[1]) + '</span><small>' + (sd ? 'OMI «' + sd + '»' : 'Dentro la fascia, verso «' + sup.statoOmi + '» per il ' + cp.punti + '%') + ': ' + eur(ed[0]) + ' – ' + eur(ed[1]) + ' al m²</small></div>');
+    h.push('<div class="card"><p class="kicker">Valore dopo i lavori</p><span class="v">' + '<span id="v-dopo-min">' + eur(r.prezzi.dopo[0]) + '</span> – <span id="v-dopo-max">' + eur(r.prezzi.dopo[1]) + '</span></span><small>' + (sd ? 'OMI «' + sd + '»' : 'Dentro la fascia, verso «' + sup.statoOmi + '» per il ' + cp.punti + '%') + ': ' + eur(ed[0]) + ' – ' + eur(ed[1]) + ' al m²</small></div>');
     h.push('<div class="card"><p class="kicker">Aumento di valore</p><span class="v">' + eur(r.aumento.min) + ' – ' + eur(r.aumento.max) + '</span><small>Differenza tra le due forchette, minimo con minimo e massimo con massimo</small></div>');
     h.push('<div class="card"><p class="kicker">Costo lavori</p><span class="v">' + eur(c.totale[0]) + ' – ' + eur(c.totale[1]) + '</span><small>IVA ' + pct(D.IVA.aliquota) + ' e costi accessori compresi</small></div>');
     h.push('<div class="card"><p class="kicker">Costo lavori a regime</p><span class="v">' + eur(P.costoNetto.min) + ' – ' + eur(P.costoNetto.max) + '</span><small>Al netto della detrazione piena, dopo ' + D.DETRAZIONE.rate + ' anni</small></div>');
@@ -200,10 +200,15 @@
       'I prezzi del Prezzario regionale sono pensati per gli appalti pubblici: in un cantiere privato possono essere più alti o più bassi.'
     ].forEach(function (t) { h.push('<li>' + esc(t) + '</li>'); });
     h.push('</ul>');
+    h.push('<div class="actions azioni-contatto"><a class="btn btn-primary" href="https://cal.com/marco-giuliato-rhqsn0/valutazione-riservata" target="_top" rel="noopener">Chiedi una valutazione riservata</a>' +
+      '<a class="btn btn-secondary" href="https://wa.me/390444525447?text=Buongiorno%2C%20ho%20usato%20lo%20strumento%20%C2%ABVendere%20ora%20o%20dopo%20i%20lavori%3F%C2%BB%20sul%20vostro%20sito%20e%20vorrei%20parlarne." target="_top" rel="noopener">Scrivici su WhatsApp</a></div>');
     h.push('<p class="riga-stampa print-only">Stampato il ' + new Date().toLocaleDateString('it-IT') + ' · Quotazioni OMI ' + esc(D.OMI.etichetta) + ' · ' + esc(location.href.split('#')[0]) + '</p>');
     h.push('<div class="actions"><button type="button" class="btn btn-secondary" id="btn-print">Stampa</button></div>');
 
     var el = $('res'); el.innerHTML = h.join(''); el.hidden = false;
+    // motion kit: il valore finale stimato scorre fino alla cifra esatta, con il formatter della pagina
+    GBMotion.animateNumber($('v-dopo-min'), r.prezzi.dopo[0], { format: eur, from: 0 });
+    GBMotion.animateNumber($('v-dopo-max'), r.prezzi.dopo[1], { format: eur, from: 0 });
     $('btn-print').addEventListener('click', function () { window.print(); });
     el.classList.remove('reveal'); void el.offsetWidth; el.classList.add('reveal');
     el.focus({ preventScroll: true });
