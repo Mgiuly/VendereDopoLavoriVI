@@ -1,0 +1,52 @@
+# dati.manifest.yaml — manifest definitivo dell'utility (Cancello di integrazione I1, 1° gennaio 2027).
+# Da I1 la fonte di questo manifest è questa cartella. La copia in manifests/ della console
+# (giuliato-data-console) resta come fotografia letta da discover: il manifest di questa cartella prevale su di essa.
+# Chi aggiorna le tabelle dell'utility aggiorna questo file nello stesso commit.
+# Compilato nella console da INVENTARIO-TABELLE.md (1/1/2027); le cartelle delle utility restano in sola lettura.
+# campi: da_verificare = campi effettivi non ancora riscontrati nel codice dell'utility.
+utility:
+  id: p06-vendere-dopo-lavori
+  titolo: "Vendere ora o dopo i lavori? (Progetto 6)"
+  indirizzo: "https://www.giuliato.it/strumenti/vendere-dopo-lavori/"
+  indirizzo_stato: "da_verificare: ricavato dalla struttura sorgente (giuliato-it/it/strumenti/<slug>), non riscontrato dal vivo"
+  cartella: "06-vendere-dopo-lavori"
+  slug_strumenti: vendere-dopo-lavori
+ultima_verifica_dati: "2026-12-31"
+dataset:
+  - id: omi-quotazioni
+    campi: [da_verificare]
+  - id: detrazioni-ristrutturazione
+    campi: [da_verificare]
+  - id: prezzario-veneto
+    campi: [da_verificare]
+    inventario: [C7]
+  - id: pesi-lavori-p6
+    campi: [da_verificare]
+    inventario: [C8]
+  - id: plusvalenza-tuir
+    campi: [da_verificare]
+    inventario: [C9]
+
+# --- Cancello E1 (1/1/2027): sito, riga giuliatobattistin.it, pubblicazione e GitHack (SPEC-ESTENSIONE §2.1 e §2.1-bis) ---
+siti:
+- giuliato.it
+- giuliatobattistin.it
+elenco_giuliatobattistin:
+  in_elenco: true
+  riga: 12
+  fonte: SPEC-ESTENSIONE-GIULIATOBATTISTIN.md §2.1
+riferimento:
+  repository: https://github.com/Mgiuly/VendereDopoLavoriVI
+  commit: b2a88a4880e1b1a458f07283fdc600d6074347cd
+pubblicazione:
+  sorgente: pubblicato in piattaforma e pubblicato su GitHack
+  giuliatobattistin_it: pagina Joomla da creare
+  iframe:
+    fotografia: assente
+    nota: nessuna pagina Joomla collegata alla fotografia
+githack:
+  indirizzo: https://rawcdn.githack.com/Mgiuly/VendereDopoLavoriVI/b2a88a4880e1b1a458f07283fdc600d6074347cd/vendere-dopo-lavori.html
+  stato: pronto da registro
+  commit_servito: b2a88a4880e1b1a458f07283fdc600d6074347cd
+  ultima_verifica: '2026-12-30'
+  fonte: Registro-URL-utility.md (Libreria di Muse, aggiornato 30/12/2026)
